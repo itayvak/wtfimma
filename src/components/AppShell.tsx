@@ -77,9 +77,11 @@ export function AppShell({ user, children }: { user: PublicUser; children: React
           <div className="sidebar-header">
             <NavigationRailToggle aria-label="Toggle sidebar" />
             {sidebarExpanded && (
-              <Typography type="h6" as="span" className="sidebar-title">
-                WTFIMMA
-              </Typography>
+              <Link href="/" className="sidebar-title">
+                <Typography type="h6" as="span">
+                  WTFIMMA
+                </Typography>
+              </Link>
             )}
           </div>
           {PAGES.map(({ href, label, icon }) => (
