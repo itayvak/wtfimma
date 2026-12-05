@@ -38,6 +38,19 @@ The Docker database is for development only. To run the app elsewhere, set
 `DATABASE_URL` to your own PostgreSQL database, then run `npm run build` and
 `npm start`.
 
+## Docker image
+
+The `Dockerfile` builds a production image. Run it with `DATABASE_URL` set,
+and it serves the app on port 3000:
+
+```bash
+docker run -p 3000:3000 -e DATABASE_URL=postgres://... registry.itayvak.com/wtfimma
+```
+
+Each push to `main` builds the image in Woodpecker CI (`.woodpecker.yml`) and
+pushes it to `registry.itayvak.com/wtfimma`, tagged `latest` and with the
+8-character commit SHA.
+
 ## Built with
 
 Next.js, React, PostgreSQL, [AnvilUI](https://www.npmjs.com/package/anvilui)

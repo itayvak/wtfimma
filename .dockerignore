@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.woodpecker.yml
+docker-compose.yml

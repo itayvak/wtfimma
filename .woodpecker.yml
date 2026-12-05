@@ -1,0 +1,23 @@
+# Builds the Dockerfile and pushes it to registry.itayvak.com/wtfimma, tagged
+# `latest` and with the short commit SHA. Needs a `registry_token` repo secret
+# holding the `ci` user's token (not limited to plugins: this is a commands step).
+when:
+  - event: push
+    branch: main
+
+steps:
+  - name: publish-image
+    image: woodpeckerci/plugin-kaniko:2.3.5
+    # The Kaniko image has no /bin/sh. `$$` keeps Woodpecker from expanding CI_SCRIPT early.
+    entrypoint: ["/busybox/sh", "-c", "echo $$CI_SCRIPT | base64 -d | /busybox/sh -e"]
+    environment:
+      PLUGIN_REGISTRY: registry.itayvak.com
+      PLUGIN_REPO: wtfimma
+      PLUGIN_TAGS: latest,${CI_COMMIT_SHA:0:8}
+      PLUGIN_USERNAME: ci
+      PLUGIN_PASSWORD:
+        from_secret: registry_token
+    commands:
+      # Push straight to the homelab over Tailscale, skipping Cloudflare's 100 MB upload limit.
+      - echo "100.73.163.72 registry.itayvak.com" >> /etc/hosts
+      - /kaniko/plugin.sh
