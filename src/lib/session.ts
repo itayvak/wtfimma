@@ -62,7 +62,7 @@ export async function getSessionUser(req: Req, res: ServerResponse): Promise<Pub
   if (!token) return null;
   const id = hashToken(token);
   const { rows } = await query<UserRow & { expires_at: Date }>(
-    `SELECT u.id, u.email, u.username, u.is_admin, u.created_at, s.expires_at
+    `SELECT u.id, u.email, u.username, u.is_admin, u.created_at, u.avatar_updated_at, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.id = $1 AND s.expires_at > now()`,
     [id],

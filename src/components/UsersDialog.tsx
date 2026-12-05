@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  Avatar,
   Button,
   Card,
   CardContent,
@@ -31,6 +32,7 @@ import {
   TableRow,
   useSnackbar,
 } from "anvilui";
+import { avatarName } from "@/lib/avatar";
 import { api } from "@/lib/client";
 import type { PublicUser } from "@/lib/users";
 import { PASSWORD_MIN_LENGTH, USERNAME_PATTERN } from "@/lib/validation";
@@ -118,8 +120,19 @@ export function UsersDialog({
                   return (
                     <TableRow key={user.id}>
                       <TableCell>
-                        {user.username}
-                        {isMe && " (you)"}
+                        {/* The avatar is hidden from screen readers, as the name is next to it */}
+                        <span className="user-cell">
+                          <Avatar
+                            name={avatarName(user.username)}
+                            src={user.avatarUrl ?? undefined}
+                            size="small"
+                            aria-hidden
+                          />
+                          <span>
+                            {user.username}
+                            {isMe && " (you)"}
+                          </span>
+                        </span>
                       </TableCell>
                       <TableCell>{user.email}</TableCell>
                       <TableCell>{user.isAdmin ? "Admin" : "User"}</TableCell>

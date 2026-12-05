@@ -13,6 +13,10 @@ CREATE TABLE IF NOT EXISTS users (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (lower(email));
 CREATE UNIQUE INDEX IF NOT EXISTS users_username_key ON users (lower(username));
+-- Profile picture: a small WebP or JPEG (see avatar.ts), or NULL. avatar_updated_at
+-- versions its URL so browsers can cache it. Added later, so not part of CREATE TABLE.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar BYTEA CHECK (octet_length(avatar) <= 32768);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_updated_at TIMESTAMPTZ;
 
 CREATE TABLE IF NOT EXISTS sessions (
   id         TEXT PRIMARY KEY,

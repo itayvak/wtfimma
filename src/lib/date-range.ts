@@ -50,3 +50,13 @@ export function monthRange(month: string): DateRange {
   const lastDay = new Date(year, m, 0).getDate();
   return { start: `${month}-01`, end: `${month}-${String(lastDay).padStart(2, "0")}` };
 }
+
+/** The `"YYYY-MM"` month before this one, e.g. "2026-01" → "2025-12". */
+export function previousMonth(month: string): string {
+  const [year, m] = month.split("-").map(Number);
+  // Months are 0-based, so m - 2 is the month before
+  return new Date(Date.UTC(year, m - 2, 1)).toISOString().slice(0, 7);
+}
+
+/** This month in the viewer's time zone, as `"YYYY-MM"`. */
+export const currentMonth = (today = new Date()) => toDateString(today).slice(0, 7);

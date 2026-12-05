@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/router";
 import {
+  Avatar,
   Button,
   Card,
   CardContent,
@@ -19,11 +20,12 @@ import {
   TabsTab,
   useSnackbar,
 } from "anvilui";
+import { avatarName, shrinkAvatar } from "@/lib/avatar";
 import { api } from "@/lib/client";
 import type { PublicUser } from "@/lib/users";
 import { PASSWORD_MIN_LENGTH, USERNAME_PATTERN } from "@/lib/validation";
 
-/** The logged-in user's own settings: email, username and password. */
+/** The logged-in user's own settings: profile picture, email, username and password. */
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -109,6 +111,7 @@ function SettingsTabs({ user }: { user: PublicUser }) {
 
       {/* keepMounted keeps what was typed when switching tabs */}
       <TabsPanel value="profile" keepMounted style={panelStyle}>
+        <AvatarPicker user={user} />
         <form onSubmit={saveProfile} className="form">
           <Field name="email">
             <Input label="Email" type="email" autoComplete="email" required defaultValue={user.email} />
@@ -171,5 +174,74 @@ function SettingsTabs({ user }: { user: PublicUser }) {
         </form>
       </TabsPanel>
     </Tabs>
+  );
+}
+
+/** Changes or removes the profile picture right away, apart from the profile form. */
+function AvatarPicker({ user }: { user: PublicUser }) {
+  const router = useRouter();
+  const snackbar = useSnackbar();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [saving, setSaving] = useState<"upload" | "remove" | null>(null);
+  const [error, setError] = useState("");
+
+  async function save(action: "upload" | "remove", file?: File) {
+    setError("");
+    setSaving(action);
+    try {
+      if (file) await api("/api/me/avatar", "POST", { image: await shrinkAvatar(file) });
+      else await api("/api/me/avatar", "DELETE");
+      // Re-run getServerSideProps so the new picture shows everywhere.
+      await router.replace(router.asPath, undefined, { scroll: false });
+      snackbar.show({ message: file ? "Picture saved" : "Picture removed" });
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  return (
+    <div className="avatar-picker">
+      <div className="avatar-picker-row">
+        <Avatar name={avatarName(user.username)} src={user.avatarUrl ?? undefined} size="big" />
+        <Button
+          fillType="outlined"
+          startIcon="add_a_photo"
+          loading={saving === "upload"}
+          disabled={saving === "remove"}
+          onClick={() => fileInput.current?.click()}
+        >
+          {user.avatarUrl ? "Change picture" : "Add picture"}
+        </Button>
+        {user.avatarUrl && (
+          <Button
+            fillType="text"
+            color="error"
+            loading={saving === "remove"}
+            disabled={saving === "upload"}
+            onClick={() => save("remove")}
+          >
+            Remove
+          </Button>
+        )}
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = ""; // so picking the same file again still fires
+            if (file) save("upload", file);
+          }}
+        />
+      </div>
+      {error && (
+        <Card color="error" role="alert">
+          <CardContent>{error}</CardContent>
+        </Card>
+      )}
+    </div>
   );
 }

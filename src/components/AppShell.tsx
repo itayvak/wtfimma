@@ -19,6 +19,7 @@ import {
   useAnvil,
 } from "anvilui";
 import type { ColorModeSetting, MaterialSymbol } from "anvilui";
+import { avatarName } from "@/lib/avatar";
 import { api } from "@/lib/client";
 import type { PublicUser } from "@/lib/users";
 import { SettingsDialog } from "./SettingsDialog";
@@ -52,9 +53,15 @@ export function AppShell({ user, children }: { user: PublicUser; children: React
   const [usersOpen, setUsersOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Separators become spaces so "john.doe" shows "JD". Hidden from screen
-  // readers, as the buttons it's in are already named after the user.
-  const avatar = <Avatar name={user.username.replace(/[._-]+/g, " ")} size="small" aria-hidden />;
+  // Hidden from screen readers, as the buttons it's in are already named after the user.
+  const avatar = (
+    <Avatar
+      name={avatarName(user.username)}
+      src={user.avatarUrl ?? undefined}
+      size="small"
+      aria-hidden
+    />
+  );
 
   const menuItems = (
     <UserMenuItems

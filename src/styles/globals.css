@@ -595,3 +595,79 @@ a.avl-icon-button {
 .spending-tree-label[data-total] {
   font-weight: var(--avl-font-weight-medium);
 }
+
+/* The month's total, in large text, as the first thing on the home page */
+.month-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avl-spacing-x1);
+}
+.month-hero-amount {
+  width: fit-content;
+  color: inherit;
+  /* Larger than the headings, but smaller on narrow screens */
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-weight: var(--avl-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.month-hero-amount:hover,
+.month-hero-previous:hover {
+  text-decoration: underline;
+}
+.month-hero-amount:focus-visible,
+.month-hero-previous:focus-visible {
+  outline: 2px solid var(--avl-color-primary);
+  outline-offset: 2px;
+}
+.month-hero-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avl-spacing-x2) var(--avl-spacing-x4);
+  margin-top: var(--avl-spacing-x1);
+}
+.month-hero-previous {
+  color: inherit;
+  font-size: var(--avl-font-size-body);
+  text-decoration: none;
+}
+/* Spending more is bad news, and spending less is good news */
+.comparison-change.avl-chip[data-change="more"] {
+  border-color: transparent;
+  background-color: var(--avl-color-error-container);
+  color: var(--avl-color-on-error-container);
+}
+.comparison-change.avl-chip[data-change="less"] {
+  border-color: transparent;
+  background-color: var(--avl-color-success-container);
+  color: var(--avl-color-on-success-container);
+}
+
+/* The profile picture and its buttons, above the profile form */
+.avatar-picker {
+  display: grid;
+  gap: var(--avl-spacing-x4);
+  margin-bottom: var(--avl-spacing-x4);
+}
+.avatar-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avl-spacing-x2);
+}
+.avatar-picker-row .avl-avatar {
+  margin-inline-end: var(--avl-spacing-x2);
+}
+
+/* A user's avatar and name, in the users table */
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x3);
+}
+.user-cell .avl-avatar {
+  flex-shrink: 0;
+}

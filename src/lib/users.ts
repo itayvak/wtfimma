@@ -10,6 +10,8 @@ export type PublicUser = {
   username: string;
   isAdmin: boolean;
   createdAt: string;
+  /** The profile picture, or null if there isn't one. Changes when the picture does. */
+  avatarUrl: string | null;
 };
 
 export type UserRow = {
@@ -18,9 +20,10 @@ export type UserRow = {
   username: string;
   is_admin: boolean;
   created_at: Date;
+  avatar_updated_at: Date | null;
 };
 
-export const USER_COLUMNS = "id, email, username, is_admin, created_at";
+export const USER_COLUMNS = "id, email, username, is_admin, created_at, avatar_updated_at";
 
 export function toPublicUser(row: UserRow): PublicUser {
   return {
@@ -29,6 +32,9 @@ export function toPublicUser(row: UserRow): PublicUser {
     username: row.username,
     isAdmin: row.is_admin,
     createdAt: row.created_at.toISOString(),
+    avatarUrl: row.avatar_updated_at
+      ? `/api/users/${row.id}/avatar?v=${row.avatar_updated_at.getTime()}`
+      : null,
   };
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import { Card, CardContent, Progress, Select, SelectItem, Typography } from "anvilui";
 import { SpendingByTag } from "@/components/SpendingByTag";
+import { SpendingComparison } from "@/components/SpendingComparison";
 import { api } from "@/lib/client";
 import { formatMonth } from "@/lib/format";
 import { requireUser } from "@/lib/session";
@@ -104,7 +105,10 @@ export default function Home() {
             </CardContent>
           </Card>
         ) : (
-          <SpendingByTag spending={spending} tags={tags} month={month} currency={currency} />
+          <>
+            <SpendingComparison spending={spending.topLevel} month={month} currency={currency} />
+            <SpendingByTag spending={spending} tags={tags} month={month} currency={currency} />
+          </>
         )}
       </div>
     </>
