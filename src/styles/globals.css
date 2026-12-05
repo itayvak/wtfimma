@@ -1,13 +1,9 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Colors, fonts and theming come from AnvilUI (AnvilRoot + anvilui/styles.css). */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
@@ -17,26 +13,583 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* AnvilRoot's element carries the theme; make it fill the page */
+.app-root {
+  min-height: 100vh;
 }
 
-a {
-  color: inherit;
+/* AnvilUI doesn't remove the underline from icon buttons that are links */
+a.avl-icon-button {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Logged-in pages: a sidebar, or a bottom bar on small screens. Only the page
+   itself scrolls. */
+.app-shell {
+  display: flex;
+  height: 100dvh;
+}
+.app-sidebar.avl-navigation-rail {
+  flex-shrink: 0;
+}
+/* The toggle's bottom margin moves to the header, so the title is centered
+   next to the button. The title starts where the labels do. */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--avl-spacing-x1);
+  margin-bottom: var(--avl-spacing-x4);
+}
+.sidebar-header .avl-navigation-rail-toggle {
+  margin-bottom: 0;
+}
+/* Clipped, not wrapped, while the sidebar expands */
+.sidebar-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--avl-spacing-x6);
+  overflow: auto;
+}
+.app-bottom-bar.avl-navigation-bar {
+  display: none;
+}
+/* On narrow phones, the items are narrower than their highlight */
+.app-bottom-bar .avl-navigation-bar-item-indicator {
+  max-width: 100%;
+}
+
+/* The user menu's buttons. AnvilUI's navigation items can't show an avatar, so
+   these copy their sizes and spacing. */
+.user-button {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.user-button .avl-avatar {
+  flex-shrink: 0;
+}
+.user-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The avatar is centered where the icons are, and the name starts where the
+   labels do. The width follows the sidebar's as it expands. */
+.sidebar-user {
+  gap: var(--avl-spacing-x2);
+  width: 100%;
+  height: var(--avl-spacing-x14);
+  margin-top: auto;
+  padding-inline: var(--avl-spacing-x3);
+  border-radius: var(--avl-radius-full);
+  font-size: var(--avl-font-size-label);
+  font-weight: var(--avl-font-weight-medium);
+  transition: background-color var(--avl-ease-length-short) linear;
+}
+.sidebar-user:hover,
+.sidebar-user[data-popup-open] {
+  background-color: color-mix(in srgb, var(--avl-color-on-surface) 8%, transparent);
+}
+.bottom-bar-user {
+  flex: 1;
+  flex-direction: column;
+  gap: var(--avl-spacing-x1);
+  font-size: var(--avl-font-size-label-small);
+}
+
+/* The table or script editor takes the rest of the page's height */
+.table-page,
+.script-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avl-spacing-x4);
+  height: 100%;
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--avl-spacing-x4);
+}
+.list-page {
+  display: grid;
+  gap: var(--avl-spacing-x4);
+}
+.page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--avl-spacing-x4);
+}
+/* AnvilUI's selects fill their container, which would put each filter on its own line */
+.page-filters .avl-select {
+  width: 220px;
+}
+/* Wide enough for two dates, with room for the clear button after them */
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x1);
+}
+.date-filter-input {
+  width: 260px;
+}
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x2);
+  cursor: pointer;
+}
+/* Room to scroll the last rows clear of the Import button */
+.transactions-page .table-scroll {
+  padding-bottom: var(--avl-spacing-x20);
+}
+
+/* Only for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Login and first-run setup: one card centered on the page */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--avl-spacing-x4);
+}
+
+/* A stacked form. AnvilUI's Input has a fixed 240px width; make it fill the form. */
+.form {
+  display: grid;
+  gap: var(--avl-spacing-x4);
+}
+.form .avl-input {
+  width: 100%;
+}
+
+/* The back button and the title. Long account names wrap. */
+.script-title {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.script-title .avl-icon-button {
+  flex-shrink: 0;
+}
+
+/* Takes the page's remaining height. Both class names are needed to
+   override AnvilUI's own textarea styles. */
+.script-editor.avl-textarea {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-height: 200px;
+}
+/* Code: monospace, and long lines scroll instead of wrapping */
+.script-editor.avl-textarea textarea {
+  align-self: stretch;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  resize: none;
+  field-sizing: fixed;
+}
+
+/* Bottom-end floating action button, clear of the snackbars' edge */
+.page-fab {
+  position: fixed;
+  inset-inline-end: var(--avl-spacing-x6);
+  bottom: var(--avl-spacing-x6);
+  z-index: 2;
+}
+
+@media (max-width: 699px) {
+  .app-shell {
+    flex-direction: column;
   }
+  .app-sidebar.avl-navigation-rail {
+    display: none;
+  }
+  .app-bottom-bar.avl-navigation-bar {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .app-main {
+    padding: var(--avl-spacing-x4);
+  }
+  /* Above the bottom bar */
+  .page-fab {
+    bottom: calc(var(--avl-spacing-x20) + var(--avl-spacing-x6));
+  }
+}
+
+/* Long names wrap instead of widening the list */
+.accounts-list,
+.tags-list {
+  overflow-wrap: anywhere;
+}
+
+/* --- Tags --- */
+
+.transaction-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avl-spacing-x1);
+  min-width: 140px;
+}
+/* A tag chip, in the tag's color. AnvilUI's chips are outlined by default. */
+.tag-chip.avl-chip {
+  border-color: transparent;
+  background-color: var(--tag-color);
+  color: var(--tag-text-color);
+}
+/* Only clickable chips react to hover and press */
+.tag-chip.avl-filter-chip:hover:not([data-disabled]) {
+  background-color: color-mix(in srgb, var(--tag-color) 88%, var(--tag-text-color));
+}
+.tag-chip.avl-filter-chip:active:not([data-disabled]) {
+  background-color: color-mix(in srgb, var(--tag-color) 82%, var(--tag-text-color));
+}
+/* AnvilUI hides a FilterChip's checkmark until it's pressed, but the icon font's
+   `display: inline-block` can load later and show it on every chip. */
+.avl-filter-chip:not([data-pressed]) .avl-filter-chip-check {
+  display: none;
+}
+/* A group of form controls, without the browser's border */
+.plain-fieldset {
+  display: grid;
+  gap: var(--avl-spacing-x3);
+  min-width: 0;
+  border: none;
+}
+.plain-fieldset legend {
+  margin-bottom: var(--avl-spacing-x2);
+}
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(10, 32px);
+  gap: var(--avl-spacing-x3);
+}
+@media (max-width: 699px) {
+  .color-swatches {
+    grid-template-columns: repeat(5, 32px);
+  }
+}
+/* Radio buttons that look like circles of color */
+.color-swatch {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--avl-color-outline);
+  border-radius: var(--avl-radius-full);
+  cursor: pointer;
+}
+.color-swatch:checked {
+  box-shadow:
+    0 0 0 2px var(--avl-color-surface),
+    0 0 0 4px var(--avl-color-on-surface);
+}
+.color-swatch:focus-visible {
+  outline: 2px solid var(--avl-color-primary);
+  outline-offset: 5px;
+}
+.custom-color {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x2);
+  cursor: pointer;
+}
+.tag-picker {
+  display: grid;
+  gap: var(--avl-spacing-x3);
+  width: 260px;
+}
+.tag-options {
+  display: grid;
+  gap: var(--avl-spacing-x2);
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.tag-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x2);
+  cursor: pointer;
+}
+
+/* A rule's conditions, in a box to show that they belong together */
+.tag-rule {
+  display: grid;
+  gap: var(--avl-spacing-x3);
+  padding: var(--avl-spacing-x4);
+  border: 1px solid var(--avl-color-divider);
+  border-radius: var(--avl-radius-medium);
+}
+/* A dialog's title with a short line about it right below, and buttons at the end */
+.dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avl-spacing-x2);
+}
+.dialog-heading-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--avl-spacing-x1);
+}
+/* An explanation that opens from an info button */
+.info-popup {
+  display: grid;
+  gap: var(--avl-spacing-x2);
+  width: min(320px, calc(100vw - 32px));
+}
+.dialog-subtitle {
+  color: var(--avl-color-on-background-muted);
+  font-size: var(--avl-font-size-caption);
+}
+.tag-rule-and {
+  color: var(--avl-color-on-background-muted);
+  font-size: var(--avl-font-size-label);
+}
+.tag-condition {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--avl-spacing-x2);
+}
+/* A condition's texts, any of which can match, and the button to add one */
+.tag-condition-values {
+  display: grid;
+  gap: var(--avl-spacing-x2);
+}
+.tag-condition-value {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x1);
+}
+.tag-condition-value .avl-input {
+  flex: 1;
+  min-width: 0;
+}
+/* On small screens, the values get a row of their own */
+@media (max-width: 699px) {
+  .tag-condition {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tag-condition .tag-condition-values {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+.rule-changes {
+  display: grid;
+  gap: var(--avl-spacing-x2);
+  padding-inline-start: var(--avl-spacing-x5);
+}
+
+/* --- Import dialog --- */
+
+.import-account-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.import-hint {
+  color: var(--avl-color-on-background-muted);
+  font-size: var(--avl-font-size-caption);
+}
+.import-hint code {
+  font-size: 1.05em;
+}
+
+/* Tables scroll inside their dialog or page, so what's around them stays in view */
+.table-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+.data-table .avl-table-header-cell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.data-table .cell-number {
+  color: var(--avl-color-on-background-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* Long unbroken text wraps instead of pushing the other columns out of view */
+.data-table .cell-description {
+  min-width: 160px;
+  overflow-wrap: anywhere;
+}
+.data-table .cell-nowrap {
+  white-space: nowrap;
+}
+.data-table .cell-amount {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.data-table .cell-amount[data-income] {
+  color: var(--avl-color-success);
+}
+/* An amount, and the button to change it */
+.transaction-amount {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--avl-spacing-x1);
+}
+.data-table tr[data-status="duplicate"] > td {
+  color: var(--avl-color-on-background-muted);
+}
+.import-row-error {
+  margin-top: var(--avl-spacing-x1);
+  color: var(--avl-color-error);
+  font-size: var(--avl-font-size-caption);
+  min-width: 200px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--avl-spacing-x1);
+  padding: 2px var(--avl-spacing-x2) 2px var(--avl-spacing-x1);
+  border-radius: var(--avl-radius-full);
+  font-size: var(--avl-font-size-label);
+  white-space: nowrap;
+  background-color: var(--avl-color-container);
+  color: var(--avl-color-on-container);
+}
+.status-pill .avl-icon {
+  font-size: 16px;
+}
+.status-pill[data-status="new"] {
+  background-color: var(--avl-color-success-container);
+  color: var(--avl-color-on-success-container);
+}
+.status-pill[data-status="error"] {
+  background-color: var(--avl-color-error-container);
+  color: var(--avl-color-on-error-container);
+}
+
+/* --- Charts --- */
+
+.chart-label {
+  fill: var(--avl-color-on-container);
+  font-size: var(--avl-font-size-label);
+  font-weight: var(--avl-font-weight-medium);
+}
+/* Looks like AnvilUI's tooltip, which can't follow the pointer over a chart */
+.chart-tooltip {
+  max-width: 200px;
+  padding: var(--avl-spacing-x2) var(--avl-spacing-x3);
+  border-radius: var(--avl-radius-medium);
+  background-color: var(--avl-color-inverse-surface);
+  color: var(--avl-color-inverse-on-surface);
+  font-size: var(--avl-font-size-label);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.chart-swatch {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--avl-radius-full);
+}
+
+/* An accordion item with a card's colors, which the chart colors are made for */
+.collapsible-card.avl-accordion-item {
+  background-color: var(--avl-color-container);
+  color: var(--avl-color-on-container);
+}
+.spending-switch {
+  width: fit-content;
+  margin-inline-start: auto;
+}
+/* The pie and its list are side by side, or stacked if there isn't enough room */
+.spending-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--avl-spacing-x6);
+  margin-top: var(--avl-spacing-x4);
+}
+/* Square even before the chart loads, so that nothing moves when it does */
+.spending-pie {
+  flex: 0 1 320px;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+/* Slices can be focused by clicking them, but not with the keyboard */
+.spending-pie :focus {
+  outline: none;
+}
+.spending-list {
+  flex: 1 1 280px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Looks like the names. AnvilUI makes the text at the ends of list items
+   smaller and lighter. */
+.spending-percent,
+.spending-amount {
+  color: var(--avl-color-on-background);
+  font-size: var(--avl-font-size-body);
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* Wide enough for "100%", so that everything after it lines up */
+.spending-percent {
+  min-width: 5ch;
+}
+/* Has the same gap as the list items and .spending-tree-label */
+.spending-start {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x4);
+}
+/* Long names wrap, as the indent leaves less room for them */
+.spending-tree-label {
+  display: flex;
+  align-items: center;
+  gap: var(--avl-spacing-x4);
+  white-space: normal;
+}
+/* Totals of the rows under them */
+.spending-tree-label[data-total] {
+  font-weight: var(--avl-font-weight-medium);
 }

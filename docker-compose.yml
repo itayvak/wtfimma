@@ -1,0 +1,27 @@
+# PostgreSQL for developing and testing the app. Not for production.
+#
+#   npm run db:up      start it (matches DATABASE_URL in .env.example)
+#   npm run db:down    stop it, keeping the data
+#   npm run db:reset   wipe all data (next start runs first-user setup again)
+services:
+  db:
+    image: postgres:17
+    container_name: wtfimma-dev-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wtfimma
+      POSTGRES_PASSWORD: wtfimma
+      POSTGRES_DB: wtfimma
+    ports:
+      # Localhost only: the dev password shouldn't be reachable from the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wtfimma -d wtfimma"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:
