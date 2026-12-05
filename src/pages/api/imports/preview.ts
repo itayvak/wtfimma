@@ -1,8 +1,10 @@
 import { getOwnedAccount } from "@/lib/accounts";
 import { apiRoute, withUser } from "@/lib/api";
-import { IMPORT_BODY_LIMIT, previewImport, readImportRequest } from "@/lib/imports";
+import { previewImport, readImportRequest } from "@/lib/imports";
 
-export const config = { api: { bodyParser: { sizeLimit: IMPORT_BODY_LIMIT } } };
+// Each transaction includes its original row, so imports can be large. Next reads
+// `config` from the source at build time, so the limit must be a literal here.
+export const config = { api: { bodyParser: { sizeLimit: "20mb" } } };
 
 export default apiRoute({
   /**

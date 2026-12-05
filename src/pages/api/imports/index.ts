@@ -3,13 +3,14 @@ import { query } from "@/lib/db";
 import {
   BATCH_COLUMNS,
   commitImport,
-  IMPORT_BODY_LIMIT,
   readImportRequest,
   toImportBatch,
   type ImportBatchRow,
 } from "@/lib/imports";
 
-export const config = { api: { bodyParser: { sizeLimit: IMPORT_BODY_LIMIT } } };
+// Each transaction includes its original row, so imports can be large. Next reads
+// `config` from the source at build time, so the limit must be a literal here.
+export const config = { api: { bodyParser: { sizeLimit: "20mb" } } };
 
 export default apiRoute({
   /** The user's imports, newest first. `?accountId=` limits them to one account. */

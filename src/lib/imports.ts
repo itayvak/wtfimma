@@ -18,8 +18,6 @@ import { isCurrency } from "./validation";
 // Scripts can return anything, so nothing they send is trusted.
 
 export const MAX_IMPORT_ROWS = 10_000;
-/** Body size limit for the import routes. Each transaction includes its original row. */
-export const IMPORT_BODY_LIMIT = "20mb";
 
 /** One valid transaction, before it is saved. */
 export type ImportRow = {
