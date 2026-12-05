@@ -1,6 +1,6 @@
 # Builds the Dockerfile and pushes it to registry.itayvak.com/wtfimma, tagged
 # `latest` and with the short commit SHA. Needs a `registry_token` repo secret
-# holding the `ci` user's token (not limited to plugins: this is a commands step).
+# holding the `ci` user's token (not limited to plugins: this is a commands step)
 when:
   - event: push
     branch: main
