@@ -14,7 +14,7 @@ steps:
       PLUGIN_REGISTRY: registry.itayvak.com
       PLUGIN_REPO: wtfimma
       PLUGIN_TAGS: latest,${CI_COMMIT_SHA:0:8}
-      PLUGIN_USERNAME: itayvak
+      PLUGIN_USERNAME: ci
       PLUGIN_PASSWORD:
         from_secret: registry_token
     commands:
