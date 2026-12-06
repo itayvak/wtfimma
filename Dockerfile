@@ -22,4 +22,10 @@ COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 USER node
 EXPOSE 3000
+
+LABEL org.opencontainers.image.title="wtfimma" \
+      org.opencontainers.image.description="A simple and pretty expense tracking app." \
+      org.opencontainers.image.vendor="itayvak" \
+      org.opencontainers.image.source="https://github.com/itayvak/wtfimma"
+
 CMD ["node", "server.js"]
